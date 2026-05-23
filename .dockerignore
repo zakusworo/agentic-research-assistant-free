@@ -1,0 +1,10 @@
+.env
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+*.pdf
+README.md
+ANALISIS.md
