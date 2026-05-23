@@ -17,7 +17,7 @@ An automated web research assistant powered by a team of AI agents. **No paid AP
 
 | Layer | Component |
 |---|---|
-| LLM | Groq Llama 3.3 70B · Gemini 2.5 Flash · OpenRouter `:free` |
+| LLM | Any free model / free tier on Groq / OpenRouter |
 | Agent orchestration | Custom async loop (semaphore + retry) on the `openai` SDK |
 | Search & scrape | DuckDuckGo + Trafilatura + Jina Reader |
 | Visualization | Mermaid (flowchart / mindmap / timeline / pie) via mermaid.ink |
