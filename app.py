@@ -77,60 +77,202 @@ MODEL_OPTIONS: dict[str, list[str]] = {
         "nvidia/llama-3.1-nemotron-70b-instruct:free",
     ],
 }
-LANGUAGE_OPTIONS = [
-    ("auto", "Auto-detect (ikut bahasa pertanyaan)"),
-    ("id", "Bahasa Indonesia"),
-    ("en", "English"),
-]
-
 UI_TEXT = {
     "id": {
+        # --- UI language toggle itself ---
+        "ui_lang_label": "🌐 Bahasa UI",
+        # --- Hero ---
+        "hero_subtitle": (
+            "Riset web otomatis dengan tim agen AI · Stack 100% gratis · "
+            "Tanpa API berbayar"
+        ),
+        # --- Sidebar section headers ---
+        "sidebar_config": "⚙️ Konfigurasi",
+        "sidebar_output_lang": "🌐 Bahasa Output",
+        "sidebar_params": "🎛️ Parameter Riset",
+        # --- Sidebar widgets ---
+        "provider_label": "Provider LLM",
+        "provider_help": "Pilih provider gratis. Groq paling cepat, Gemini paling besar konteks.",
+        "api_key_help": "Dapatkan gratis di {console}",
+        "model_label": "Model populer",
+        "model_help": "✓ = teruji menghasilkan output reliable di pipeline ini.",
+        "custom_model_label": "atau ketik custom model ID",
+        "custom_model_placeholder": "contoh: openai/gpt-oss-120b:free",
+        "custom_model_help": "Jika diisi, ID di sini akan menimpa pilihan dropdown di atas.",
+        "model_caption_custom": "⚙️ Pakai model **custom**: `{model}`",
+        "model_caption_tested": "✓ Pakai model **teruji**: `{model}`",
+        "model_caption_default": "⚙️ Pakai model: `{model}` _(belum diuji ekstensif)_",
+        "tips_expander": "ℹ️ Tips memilih model",
+        "tips_md": (
+            "**✓ Rekomendasi** (output reliable):\n"
+            "- `llama-3.3-70b-versatile` / `:free` — default, paling konsisten\n"
+            "- `gemini-2.5-flash` — konteks 1M token, instruction-following terbaik\n"
+            "- `openai/gpt-oss-120b` / `:free` — open-weights OpenAI\n"
+            "- `deepseek-chat-v3.1:free` — reasoning + bahasa kuat\n\n"
+            "**❌ Hindari untuk pipeline ini:**\n"
+            "- **Kimi K2 thinking / R1 distill bare** — output di field `reasoning_content`, sering tampak kosong.\n"
+            "- **Nemotron** — output kaku untuk Bahasa Indonesia.\n"
+            "- **Model <8B** — gagal handle JSON multi-step.\n\n"
+            "Pipeline sudah meng-handle \"thinking models\" sebisanya "
+            "(membaca `reasoning_content` jika `content` kosong), tapi "
+            "kualitas output tetap tergantung model."
+        ),
+        "lang_radio_label": "Bahasa laporan",
+        "lang_auto": "Auto-detect (ikut bahasa pertanyaan)",
+        "lang_id": "Bahasa Indonesia",
+        "lang_en": "English",
+        "iter_judge_label": "Iterasi Judge",
+        "iter_judge_help": "Berapa kali Judge memicu pencarian lanjutan.",
+        "results_per_query_label": "Hasil per sub-query",
+        "results_per_query_help": "Default rendah supaya aman dari rate-limit free-tier.",
+        "llm_concurrency_label": "Konkurensi LLM",
+        "llm_concurrency_help": "Free tier TPM terbatas — biarkan ≤2 supaya tidak kena 429.",
+        "api_keys_expander": "🔑 API key gratis",
+        # --- Main form ---
+        "question_heading": "💬 Pertanyaan Riset",
+        "question_label": "Pertanyaan riset",
         "placeholder": (
             "Contoh: Apa dampak penambangan timah ilegal di Bangka Belitung "
             "terhadap ekonomi lokal dan lingkungan pesisir?"
         ),
         "btn_run": "Jalankan Riset",
         "spinner": "Pipeline berjalan...",
+        "fill_key": "Isi API key di sidebar terlebih dahulu.",
+        "progress": "Progres Agen",
+        # --- Metrics ---
+        "metric_sources": "Sumber",
+        "metric_words": "Kata",
+        "metric_time": "Durasi",
+        "metric_diagram": "Diagram",
+        # --- Tabs ---
         "report": "Laporan",
         "viz": "Visualisasi",
         "sources": "Sumber",
         "findings": "Temuan",
-        "metric_sources": "Sumber",
-        "metric_words": "Kata",
-        "metric_time": "Durasi",
+        # --- Report tab ---
         "download": "Unduh PDF",
         "file_name": "laporan_riset.pdf",
         "title_prefix": "Laporan Riset",
-        "fill_key": "Isi API key di sidebar terlebih dahulu.",
+        "pdf_failed": "Gagal membuat PDF:",
+        # --- Visualization tab ---
         "no_diagrams": "Tidak ada diagram yang dihasilkan untuk topik ini.",
-        "progress": "Progres Agen",
+        "render_failed": "Gagal render diagram:",
+        "see_mermaid": "Lihat kode Mermaid",
+        # --- Sources tab ---
+        "no_sources": "Tidak ada sumber yang tersimpan.",
+        # --- Findings tab ---
+        "sub_queries_run": "**Sub-query yang dijalankan ({n}):**",
+        "finding_prefix": "Temuan",
+        # --- Runtime errors ---
+        "pipeline_failed": "Gagal menjalankan pipeline:",
+        "error_detail": "Detail error",
     },
     "en": {
+        # --- UI language toggle itself ---
+        "ui_lang_label": "🌐 UI Language",
+        # --- Hero ---
+        "hero_subtitle": (
+            "Automated web research with a team of AI agents · 100% free stack · "
+            "No paid API"
+        ),
+        # --- Sidebar section headers ---
+        "sidebar_config": "⚙️ Configuration",
+        "sidebar_output_lang": "🌐 Output Language",
+        "sidebar_params": "🎛️ Research Parameters",
+        # --- Sidebar widgets ---
+        "provider_label": "LLM Provider",
+        "provider_help": "Pick a free provider. Groq is fastest, Gemini has the largest context.",
+        "api_key_help": "Get one free at {console}",
+        "model_label": "Popular model",
+        "model_help": "✓ = tested to produce reliable output in this pipeline.",
+        "custom_model_label": "or type a custom model ID",
+        "custom_model_placeholder": "e.g. openai/gpt-oss-120b:free",
+        "custom_model_help": "If filled, this overrides the dropdown above.",
+        "model_caption_custom": "⚙️ Using **custom** model: `{model}`",
+        "model_caption_tested": "✓ Using **tested** model: `{model}`",
+        "model_caption_default": "⚙️ Using model: `{model}` _(not extensively tested)_",
+        "tips_expander": "ℹ️ Tips for choosing a model",
+        "tips_md": (
+            "**✓ Recommended** (reliable output):\n"
+            "- `llama-3.3-70b-versatile` / `:free` — default, most consistent\n"
+            "- `gemini-2.5-flash` — 1M token context, best instruction-following\n"
+            "- `openai/gpt-oss-120b` / `:free` — open-weights OpenAI\n"
+            "- `deepseek-chat-v3.1:free` — strong reasoning + language\n\n"
+            "**❌ Avoid for this pipeline:**\n"
+            "- **Kimi K2 thinking / R1 distill bare** — outputs land in `reasoning_content`, often look empty.\n"
+            "- **Nemotron** — stiff prose for non-English.\n"
+            "- **Models <8B** — fail at multi-step JSON.\n\n"
+            "The pipeline handles \"thinking models\" where it can "
+            "(reading `reasoning_content` when `content` is empty), but "
+            "output quality still depends on the model."
+        ),
+        "lang_radio_label": "Report language",
+        "lang_auto": "Auto-detect (matches the question)",
+        "lang_id": "Bahasa Indonesia",
+        "lang_en": "English",
+        "iter_judge_label": "Judge iterations",
+        "iter_judge_help": "How many times the Judge may trigger follow-up searches.",
+        "results_per_query_label": "Results per sub-query",
+        "results_per_query_help": "Default is low to stay safe under free-tier rate limits.",
+        "llm_concurrency_label": "LLM concurrency",
+        "llm_concurrency_help": "Free-tier TPM is limited — keep ≤2 to avoid 429s.",
+        "api_keys_expander": "🔑 Free API keys",
+        # --- Main form ---
+        "question_heading": "💬 Research Question",
+        "question_label": "Research question",
         "placeholder": (
             "Example: What is the impact of illegal tin mining in Bangka Belitung "
             "on local economy and coastal environment?"
         ),
         "btn_run": "Run Research",
         "spinner": "Pipeline running...",
+        "fill_key": "Please enter your API key in the sidebar first.",
+        "progress": "Agent Progress",
+        # --- Metrics ---
+        "metric_sources": "Sources",
+        "metric_words": "Words",
+        "metric_time": "Duration",
+        "metric_diagram": "Diagrams",
+        # --- Tabs ---
         "report": "Report",
         "viz": "Visualization",
         "sources": "Sources",
         "findings": "Findings",
-        "metric_sources": "Sources",
-        "metric_words": "Words",
-        "metric_time": "Duration",
+        # --- Report tab ---
         "download": "Download PDF",
         "file_name": "research_report.pdf",
         "title_prefix": "Research Report",
-        "fill_key": "Please enter your API key in the sidebar first.",
+        "pdf_failed": "Failed to build PDF:",
+        # --- Visualization tab ---
         "no_diagrams": "No diagrams were generated for this topic.",
-        "progress": "Agent Progress",
+        "render_failed": "Failed to render diagram:",
+        "see_mermaid": "View Mermaid source",
+        # --- Sources tab ---
+        "no_sources": "No sources were captured.",
+        # --- Findings tab ---
+        "sub_queries_run": "**Sub-queries executed ({n}):**",
+        "finding_prefix": "Finding",
+        # --- Runtime errors ---
+        "pipeline_failed": "Pipeline failed:",
+        "error_detail": "Error detail",
     },
 }
 
 
 def t(lang: str, key: str) -> str:
-    return UI_TEXT.get("en" if lang == "en" else "id", UI_TEXT["id"])[key]
+    """Lookup a UI string by language. Falls back to ID then to the key
+    itself so a missing translation never crashes the page."""
+    table = UI_TEXT.get("en" if lang == "en" else "id", UI_TEXT["id"])
+    return table.get(key) or UI_TEXT["id"].get(key) or key
+
+
+def output_language_options(ui_lang: str) -> list[tuple[str, str]]:
+    """Labels for the 'output language' radio, translated to UI language."""
+    return [
+        ("auto", t(ui_lang, "lang_auto")),
+        ("id", t(ui_lang, "lang_id")),
+        ("en", t(ui_lang, "lang_en")),
+    ]
 
 
 AGENT_COLORS = {
@@ -478,14 +620,33 @@ st.markdown(
 )
 
 # --------------------------------------------------------------------- #
+# UI language (must run BEFORE hero/sidebar so all labels honour it)
+# --------------------------------------------------------------------- #
+
+if "ui_lang" not in st.session_state:
+    st.session_state["ui_lang"] = os.getenv("UI_LANG", "id").lower()
+    if st.session_state["ui_lang"] not in ("id", "en"):
+        st.session_state["ui_lang"] = "id"
+
+with st.sidebar:
+    ui_lang = st.radio(
+        t(st.session_state["ui_lang"], "ui_lang_label"),
+        options=["id", "en"],
+        format_func=lambda c: "🇮🇩 Bahasa Indonesia" if c == "id" else "🇬🇧 English",
+        horizontal=True,
+        key="ui_lang",
+    )
+    st.markdown("---")
+
+# --------------------------------------------------------------------- #
 # Hero header
 # --------------------------------------------------------------------- #
 
 st.markdown(
-    """
+    f"""
 <div class="hero">
   <h1>🔎 Multi-Agent Research Assistant</h1>
-  <p>Riset web otomatis dengan tim agen AI · Stack 100% gratis · Tanpa API berbayar</p>
+  <p>{html.escape(t(ui_lang, 'hero_subtitle'))}</p>
   <div class="chips">
     <span class="chip">🧠 Groq / Gemini / OpenRouter</span>
     <span class="chip">🦆 DuckDuckGo Search</span>
@@ -503,13 +664,13 @@ st.markdown(
 # --------------------------------------------------------------------- #
 
 with st.sidebar:
-    st.header("⚙️ Konfigurasi")
+    st.header(t(ui_lang, "sidebar_config"))
 
     provider = st.selectbox(
-        "Provider LLM",
+        t(ui_lang, "provider_label"),
         list(PROVIDERS.keys()),
         index=list(PROVIDERS.keys()).index(os.getenv("LLM_PROVIDER", "groq")),
-        help="Pilih provider gratis. Groq paling cepat, Gemini paling besar konteks.",
+        help=t(ui_lang, "provider_help"),
     )
     cfg = PROVIDERS[provider]
 
@@ -517,7 +678,7 @@ with st.sidebar:
         cfg["env_key"],
         type="password",
         value=os.getenv(cfg["env_key"], ""),
-        help=f"Dapatkan gratis di {cfg['console']}",
+        help=t(ui_lang, "api_key_help").format(console=cfg["console"]),
     )
 
     options = MODEL_OPTIONS.get(provider, [])
@@ -529,45 +690,28 @@ with st.sidebar:
         return f"✓ {name}" if name in rec_set else name
 
     choice = st.selectbox(
-        "Model populer",
+        t(ui_lang, "model_label"),
         options,
         index=default_idx,
         format_func=_fmt_model,
-        help="✓ = teruji menghasilkan output reliable di pipeline ini.",
+        help=t(ui_lang, "model_help"),
     )
     custom_model = st.text_input(
-        "atau ketik custom model ID",
+        t(ui_lang, "custom_model_label"),
         value=current_model if current_model not in options else "",
-        placeholder="contoh: openai/gpt-oss-120b:free",
-        help="Jika diisi, ID di sini akan menimpa pilihan dropdown di atas.",
+        placeholder=t(ui_lang, "custom_model_placeholder"),
+        help=t(ui_lang, "custom_model_help"),
     )
     model = custom_model.strip() or choice
     if custom_model.strip():
-        st.caption(f"⚙️ Pakai model **custom**: `{model}`")
+        st.caption(t(ui_lang, "model_caption_custom").format(model=model))
     elif model in rec_set:
-        st.caption(f"✓ Pakai model **teruji**: `{model}`")
+        st.caption(t(ui_lang, "model_caption_tested").format(model=model))
     else:
-        st.caption(f"⚙️ Pakai model: `{model}` _(belum diuji ekstensif)_")
+        st.caption(t(ui_lang, "model_caption_default").format(model=model))
 
-    with st.expander("ℹ️ Tips memilih model"):
-        st.markdown(
-            """
-**✓ Rekomendasi** (output reliable):
-- `llama-3.3-70b-versatile` / `:free` — default, paling konsisten
-- `gemini-2.5-flash` — konteks 1M token, instruction-following terbaik
-- `openai/gpt-oss-120b` / `:free` — open-weights OpenAI
-- `deepseek-chat-v3.1:free` — reasoning + bahasa kuat
-
-**❌ Hindari untuk pipeline ini:**
-- **Kimi K2 thinking / R1 distill bare** — output di field `reasoning_content`, sering tampak kosong.
-- **Nemotron** — output kaku untuk Bahasa Indonesia.
-- **Model <8B** — gagal handle JSON multi-step.
-
-Pipeline sudah meng-handle "thinking models" sebisanya
-(membaca `reasoning_content` jika `content` kosong), tapi
-kualitas output tetap tergantung model.
-            """
-        )
+    with st.expander(t(ui_lang, "tips_expander")):
+        st.markdown(t(ui_lang, "tips_md"))
 
     os.environ["LLM_PROVIDER"] = provider
     if api_key:
@@ -575,30 +719,34 @@ kualitas output tetap tergantung model.
     os.environ[cfg["env_model"]] = model
 
     st.markdown("---")
-    st.subheader("🌐 Bahasa Output")
-    lang_label_to_code = {label: code for code, label in LANGUAGE_OPTIONS}
+    st.subheader(t(ui_lang, "sidebar_output_lang"))
+    out_lang_opts = output_language_options(ui_lang)
+    out_lang_label_to_code = {label: code for code, label in out_lang_opts}
     lang_label = st.radio(
-        "Bahasa laporan",
-        options=[label for _, label in LANGUAGE_OPTIONS],
+        t(ui_lang, "lang_radio_label"),
+        options=[label for _, label in out_lang_opts],
         index=0,
         label_visibility="collapsed",
     )
-    output_language = lang_label_to_code[lang_label]
+    output_language = out_lang_label_to_code[lang_label]
 
     st.markdown("---")
-    st.subheader("🎛️ Parameter Riset")
-    max_iter = st.slider("Iterasi Judge", 0, 3, 1, help="Berapa kali Judge memicu pencarian lanjutan.")
+    st.subheader(t(ui_lang, "sidebar_params"))
+    max_iter = st.slider(
+        t(ui_lang, "iter_judge_label"), 0, 3, 1,
+        help=t(ui_lang, "iter_judge_help"),
+    )
     results_per_query = st.slider(
-        "Hasil per sub-query", 3, 8, 4,
-        help="Default rendah supaya aman dari rate-limit free-tier.",
+        t(ui_lang, "results_per_query_label"), 3, 8, 4,
+        help=t(ui_lang, "results_per_query_help"),
     )
     llm_concurrency = st.slider(
-        "Konkurensi LLM", 1, 4, 2,
-        help="Free tier TPM terbatas — biarkan ≤2 supaya tidak kena 429.",
+        t(ui_lang, "llm_concurrency_label"), 1, 4, 2,
+        help=t(ui_lang, "llm_concurrency_help"),
     )
 
     st.markdown("---")
-    with st.expander("🔑 API key gratis"):
+    with st.expander(t(ui_lang, "api_keys_expander")):
         for name, info in PROVIDERS.items():
             st.markdown(f"- [{name.title()}]({info['console']})")
 
@@ -606,25 +754,25 @@ kualitas output tetap tergantung model.
 # Main form
 # --------------------------------------------------------------------- #
 
-st.subheader("💬 Pertanyaan Riset")
+st.subheader(t(ui_lang, "question_heading"))
 question = st.text_area(
-    "Pertanyaan riset",
+    t(ui_lang, "question_label"),
     height=110,
-    placeholder=t(output_language, "placeholder"),
+    placeholder=t(ui_lang, "placeholder"),
     label_visibility="collapsed",
 )
 
 col_run, col_info = st.columns([1, 3])
 with col_run:
     run = st.button(
-        f"🚀 {t(output_language, 'btn_run')}",
+        f"🚀 {t(ui_lang, 'btn_run')}",
         type="primary",
         disabled=not (question.strip() and api_key),
         use_container_width=True,
     )
 with col_info:
     if not api_key:
-        st.info(t(output_language, "fill_key"))
+        st.info(t(ui_lang, "fill_key"))
 
 # --------------------------------------------------------------------- #
 # Runner
@@ -632,7 +780,7 @@ with col_info:
 
 if run:
     st.markdown("---")
-    st.subheader(f"📡 {t(output_language, 'progress')}")
+    st.subheader(f"📡 {t(ui_lang, 'progress')}")
     log_lines: list[str] = []
     log_placeholder = st.empty()
 
@@ -645,7 +793,10 @@ if run:
             v = ev.get("verdict", {})
             msg = f"sufficient={v.get('sufficient')} · followup={v.get('followup_queries')}"
         elif ev.get("type") == "finding":
-            msg = f"[{ev.get('query')}] ✓ ringkasan ({len(ev.get('text','').splitlines())} baris)"
+            n_lines = len(ev.get("text", "").splitlines())
+            summary_word = "ringkasan" if ui_lang == "id" else "summary"
+            lines_word = "baris" if ui_lang == "id" else "lines"
+            msg = f"[{ev.get('query')}] ✓ {summary_word} ({n_lines} {lines_word})"
         color = AGENT_COLORS.get(agent, "#64748b")
         log_lines.append(
             f'<div class="log-line">'
@@ -656,7 +807,7 @@ if run:
 
     t_start = time.time()
     try:
-        with st.spinner(t(output_language, "spinner")):
+        with st.spinner(t(ui_lang, "spinner")):
             result = asyncio.run(
                 run_research(
                     question.strip(),
@@ -668,8 +819,8 @@ if run:
                 )
             )
     except Exception as e:
-        st.error(f"Gagal menjalankan pipeline: {e}")
-        with st.expander("Detail error"):
+        st.error(f"{t(ui_lang, 'pipeline_failed')} {e}")
+        with st.expander(t(ui_lang, "error_detail")):
             st.code(traceback.format_exc())
         st.stop()
 
@@ -679,18 +830,18 @@ if run:
     st.markdown("---")
     word_count = len(result["report"].split())
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric(t(output_language, "metric_sources"), len(result["sources"]))
-    m2.metric(t(output_language, "metric_words"), f"{word_count:,}")
-    m3.metric(t(output_language, "metric_time"), f"{elapsed:.0f} s")
-    m4.metric("Diagram", len(result.get("diagrams") or []))
+    m1.metric(t(ui_lang, "metric_sources"), len(result["sources"]))
+    m2.metric(t(ui_lang, "metric_words"), f"{word_count:,}")
+    m3.metric(t(ui_lang, "metric_time"), f"{elapsed:.0f} s")
+    m4.metric(t(ui_lang, "metric_diagram"), len(result.get("diagrams") or []))
 
     # ----- tabs -----
     tab_report, tab_viz, tab_sources, tab_findings = st.tabs(
         [
-            f"📄 {t(output_language, 'report')}",
-            f"📊 {t(output_language, 'viz')}",
-            f"🔗 {t(output_language, 'sources')}",
-            f"🧪 {t(output_language, 'findings')}",
+            f"📄 {t(ui_lang, 'report')}",
+            f"📊 {t(ui_lang, 'viz')}",
+            f"🔗 {t(ui_lang, 'sources')}",
+            f"🧪 {t(ui_lang, 'findings')}",
         ]
     )
 
@@ -699,23 +850,23 @@ if run:
 
         try:
             pdf_bytes = markdown_to_pdf_bytes(
-                title=f"{t(output_language, 'title_prefix')}: {question.strip()[:80]}",
+                title=f"{t(ui_lang, 'title_prefix')}: {question.strip()[:80]}",
                 markdown_text=result["report"],
             )
             st.download_button(
-                f"📥 {t(output_language, 'download')}",
+                f"📥 {t(ui_lang, 'download')}",
                 data=pdf_bytes,
-                file_name=t(output_language, "file_name"),
+                file_name=t(ui_lang, "file_name"),
                 mime="application/pdf",
                 use_container_width=False,
             )
         except Exception as e:
-            st.warning(f"Gagal membuat PDF: {e}")
+            st.warning(f"{t(ui_lang, 'pdf_failed')} {e}")
 
     with tab_viz:
         diagrams = result.get("diagrams") or []
         if not diagrams:
-            st.info(t(output_language, "no_diagrams"))
+            st.info(t(ui_lang, "no_diagrams"))
         for i, diag in enumerate(diagrams, 1):
             st.markdown(
                 f"### Diagram {i} — {diag.get('title', '')}  "
@@ -726,13 +877,13 @@ if run:
             try:
                 render_mermaid(diag["mermaid"], height=480)
             except Exception as e:
-                st.warning(f"Gagal render diagram: {e}")
-            with st.expander("Lihat kode Mermaid"):
+                st.warning(f"{t(ui_lang, 'render_failed')} {e}")
+            with st.expander(t(ui_lang, "see_mermaid")):
                 st.code(diag["mermaid"], language="mermaid")
 
     with tab_sources:
         if not result["sources"]:
-            st.info("Tidak ada sumber yang tersimpan.")
+            st.info(t(ui_lang, "no_sources"))
         for s in result["sources"]:
             st.markdown(
                 f"**[{s['idx']}]** [{s['title']}]({s['url']})  \n"
@@ -743,10 +894,10 @@ if run:
     with tab_findings:
         sub_queries = result.get("sub_queries", [])
         findings = result.get("findings", [])
-        st.markdown(f"**Sub-query yang dijalankan ({len(sub_queries)}):**")
+        st.markdown(t(ui_lang, "sub_queries_run").format(n=len(sub_queries)))
         for q in sub_queries:
             st.markdown(f"- `{q}`")
         st.markdown("---")
         for i, (q, f) in enumerate(findings, 1):
-            with st.expander(f"Temuan {i}: {q}"):
+            with st.expander(f"{t(ui_lang, 'finding_prefix')} {i}: {q}"):
                 st.markdown(f)
