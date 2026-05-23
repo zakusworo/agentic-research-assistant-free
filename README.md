@@ -11,44 +11,44 @@ license: mit
 
 # 🔎 Multi-Agent Research Assistant — Free Stack
 
-Asisten riset web otomatis berbasis tim agen AI. **Tidak butuh satu pun API berbayar** — semua provider LLM punya tier gratis yang sudah cukup untuk pemakaian harian.
+An automated web research assistant powered by a team of AI agents. **No paid API required** — every LLM provider used here has a free tier that's already enough for daily use.
 
-Replikasi dan ekstensi dari tutorial [How to Build a Multi-Agent Research Assistant in Python](https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/), dengan tambahan **Digester**, **Visualizer (Mermaid diagram)**, language switcher, dan ekspor PDF.
+This project is a replication and extension of [How to Build a Multi-Agent Research Assistant in Python](https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/), with added **Digester**, **Visualizer (Mermaid diagrams)**, a language switcher, and PDF export.
 
-| Lapis | Tutorial asli (berbayar) | Versi repo ini (gratis) |
+| Layer | Original tutorial (paid) | This repo (free) |
 |---|---|---|
 | LLM | OpenAI GPT-5.4-mini | Groq Llama 3.3 70B · Gemini 2.5 Flash · OpenRouter `:free` |
-| Orkestrasi agen | OpenAI Agents SDK | Custom async loop (semaphore + retry) di SDK `openai` |
+| Agent orchestration | OpenAI Agents SDK | Custom async loop (semaphore + retry) on the `openai` SDK |
 | Search & scrape | Olostep Web API | DuckDuckGo + Trafilatura + Jina Reader |
-| Visualisasi | – | Mermaid (flowchart / mindmap / timeline / pie) via mermaid.ink |
+| Visualization | – | Mermaid (flowchart / mindmap / timeline / pie) via mermaid.ink |
 | Web UI | Reflex | Streamlit (dark theme) |
 | PDF export | (library) | ReportLab |
-| Hosting | – | HuggingFace Spaces / Docker / Render / Fly.io (semua gratis) |
+| Hosting | – | HuggingFace Spaces / Docker / Render / Fly.io (all free) |
 
 ---
 
-## ✨ Fitur
+## ✨ Features
 
-- **🤖 Pipeline 5 agen + 1 paralel** — Planner → Analyst → Digester → Judge → (Writer ‖ Visualizer). Writer dan Visualizer jalan bersamaan supaya lebih cepat.
-- **🔁 Iterasi Judge** — Judge memutuskan apakah temuan cukup; kalau tidak, picu sub-query lanjutan. Bisa diatur 0–3 iterasi via sidebar.
-- **🌐 3 provider LLM gratis dalam satu klik** — Groq / Gemini / OpenRouter, switch via sidebar tanpa restart. Tanda `✓` untuk model yang sudah teruji reliable di pipeline ini.
-- **🦆 Search bebas akun** — DuckDuckGo (tanpa API key) + Trafilatura untuk scrape; Jina Reader sebagai fallback untuk halaman JS-heavy.
-- **📊 Visualisasi otomatis** — Visualizer agent menghasilkan 1-3 diagram Mermaid yang relevan dari temuan. Render via **mermaid.ink** (server-side) — bahkan kalau LLM menghasilkan syntax sedikit menyimpang, error tetap visible di dalam diagram, tidak pernah blank.
-- **🇮🇩 / 🇬🇧 Bilingual** — output Bahasa Indonesia / English / auto-detect (ikut bahasa pertanyaan).
-- **📄 Ekspor PDF** — laporan + sitasi `[n]` siap unduh.
-- **🆓 Zero paid API** — fit di tier gratis semua komponen.
-- **🛡️ Toleran terhadap rate-limit** — exponential backoff + parsing `try again in Xs` dari pesan provider.
-- **🐛 Sanitizer Mermaid** — auto-fix kesalahan syntax umum LLM (prefix `+/-/*` di mindmap, karakter `&` tanpa quote, tab indentation).
+- **🤖 Five sequential agents + one parallel** — Planner → Analyst → Digester → Judge → (Writer ‖ Visualizer). Writer and Visualizer run at the same time, not back-to-back.
+- **🔁 Judge iterations** — Judge decides if the findings are good enough; if not, it fires follow-up sub-queries. Configurable 0–3 iterations from the sidebar.
+- **🌐 Three free LLM providers, one click switch** — Groq / Gemini / OpenRouter, swappable from the sidebar without a restart. A `✓` marker flags models that have been tested reliable inside this pipeline.
+- **🦆 No-account search** — DuckDuckGo (no API key) + Trafilatura for scraping; Jina Reader as a fallback for JS-heavy pages.
+- **📊 Automatic diagrams** — the Visualizer agent generates 1-3 relevant Mermaid diagrams from the findings. Rendered via **mermaid.ink** (server-side) so even slightly malformed LLM output still shows a visible error inside the diagram, never an empty box.
+- **🇮🇩 / 🇬🇧 Bilingual** — output in Indonesian / English / auto-detect (matches the language of the question).
+- **📄 PDF export** — report with `[n]` citations is downloadable in one click.
+- **🆓 Zero paid API** — fits inside the free tier of every component.
+- **🛡️ Rate-limit aware** — exponential backoff + parsing of `try again in Xs` hints from provider error messages.
+- **🐛 Mermaid sanitizer** — auto-fixes common LLM syntax mistakes (stray `+/-/*` bullets in mindmaps, unquoted `&` in labels, tab indentation).
 
 ---
 
-## 🚀 Quickstart — 5 menit
+## 🚀 Quickstart — 5 minutes
 
 ### 1) Clone & install
 
 ```bash
-git clone <url-repo-anda> multi-agent-research-free
-cd multi-agent-research-free
+git clone https://github.com/zakusworo/agentic-research-assistant-free.git
+cd agentic-research-assistant-free
 
 python -m venv .venv
 # Linux / macOS / WSL:
@@ -59,111 +59,111 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2) Ambil API key gratis (pilih salah satu, tanpa kartu kredit)
+### 2) Grab a free API key (pick one, no credit card needed)
 
-| Provider | Daftar di | Kuota free | Catatan |
+| Provider | Sign up at | Free quota | Notes |
 |---|---|---|---|
-| **Groq** ⭐ | <https://console.groq.com/keys> | ~14.400 req/hari | Llama 3.3 70B, inference super cepat — **default rekomendasi** |
-| **Google Gemini** | <https://aistudio.google.com/apikey> | ~1500 req/hari | Konteks 1 juta token, instruction-following terbaik |
-| **OpenRouter** | <https://openrouter.ai/keys> | Bervariasi per model | Satu key untuk banyak provider, banyak model `:free` |
+| **Groq** ⭐ | <https://console.groq.com/keys> | ~14,400 req/day | Llama 3.3 70B, blazing fast inference — **default recommendation** |
+| **Google Gemini** | <https://aistudio.google.com/apikey> | ~1,500 req/day | 1M token context window, strongest instruction-following |
+| **OpenRouter** | <https://openrouter.ai/keys> | Varies per model | One key for many providers, many `:free` model IDs |
 
-### 3) Konfigurasi `.env`
+### 3) Configure `.env`
 
 ```bash
 cp .env.example .env
-# Buka .env dengan editor, isi key untuk provider yang dipilih.
-# Contoh minimal (pakai Groq):
+# Open .env in an editor and fill in the key for the provider you chose.
+# Minimal example (Groq):
 #   LLM_PROVIDER=groq
 #   GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxx
 ```
 
-Bisa juga skip langkah ini dan isi API key langsung di sidebar Streamlit saat aplikasi jalan.
+You can also skip this step and paste the key directly into the Streamlit sidebar when the app is running.
 
-### 4) Jalankan
+### 4) Run
 
 ```bash
 streamlit run app.py
 ```
 
-Buka <http://localhost:8501> di browser.
+Open <http://localhost:8501> in your browser.
 
 ---
 
-## 📖 Step-by-step penggunaan
+## 📖 Step-by-step usage
 
-### A. Konfigurasi awal (sidebar kiri)
+### A. Initial configuration (left sidebar)
 
-1. **Provider LLM** — pilih `groq` / `gemini` / `openrouter`.
-2. **API key** — isi (kalau belum di `.env`). Key disimpan di session, tidak ditulis ke file.
-3. **Model populer** — dropdown menampilkan model yang umum dipakai. Model dengan tanda **`✓`** sudah teruji reliable di pipeline ini.
-4. **Custom model ID** _(opsional)_ — kalau mau pakai model di luar dropdown (mis. `qwen/qwen3-235b-a22b:free`), ketik di sini — akan override dropdown.
-5. **Bahasa output** — `Auto-detect` mengikuti bahasa pertanyaan; `Bahasa Indonesia` / `English` memaksa.
-6. **Iterasi Judge** — `0` = jalan sekali tanpa followup, `1-3` = Judge boleh trigger pencarian lanjutan kalau temuan dinilai kurang.
-7. **Hasil per sub-query** — jumlah link yang di-scrape per sub-query (default 4, naikkan kalau topik perlu lebih luas).
-8. **Konkurensi LLM** — biarkan ≤ 2 di free tier supaya tidak kena 429.
+1. **LLM Provider** — pick `groq` / `gemini` / `openrouter`.
+2. **API key** — paste it (if not already in `.env`). The key is kept in session memory only, never written to disk.
+3. **Popular model** — the dropdown shows commonly used models. Items with a **`✓`** marker have been tested reliable inside this pipeline.
+4. **Custom model ID** _(optional)_ — if you want a model not in the dropdown (e.g. `qwen/qwen3-235b-a22b:free`), type it here. It overrides the dropdown.
+5. **Output language** — `Auto-detect` follows the question's language; `Bahasa Indonesia` / `English` forces it.
+6. **Judge iterations** — `0` = single pass with no follow-up; `1-3` = Judge is allowed to trigger extra search rounds if findings are too thin.
+7. **Results per sub-query** — how many links are scraped per sub-query (default 4; bump it up for broader topics).
+8. **LLM concurrency** — keep ≤ 2 on free tiers to avoid hitting 429.
 
-### B. Jalankan riset
+### B. Run the research
 
-1. Ketik pertanyaan di kotak utama. Contoh bagus:
-   - "Apa dampak penambangan timah ilegal di Bangka Belitung terhadap ekonomi lokal dan lingkungan pesisir?"
+1. Type your question in the main box. Good examples:
+   - "What is the impact of illegal tin mining in Bangka Belitung on the local economy and coastal environment?"
    - "How does generative AI affect software engineering productivity in 2025?"
-2. Klik **🚀 Jalankan Riset**.
-3. Panel **📡 Progres Agen** menampilkan log real-time dari tiap agen (Planner → Analyst → Judge → Digester → Writer & Visualizer). Tunggu sampai status `✓ done`.
+2. Click **🚀 Run Research**.
+3. The **📡 Agent Progress** panel streams live logs from each agent (Planner → Analyst → Judge → Digester → Writer & Visualizer). Wait for the `✓ done` status.
 
-### C. Pahami hasil
+### C. Read the output
 
-Setelah pipeline selesai, akan muncul **4 tab + 4 metrik**:
+When the pipeline finishes you'll see **4 tabs + 4 metrics**:
 
-| Metrik | Arti |
+| Metric | Meaning |
 |---|---|
-| **Sumber** | Jumlah halaman web yang berhasil di-scrape dan disitasi |
-| **Kata** | Panjang laporan akhir |
-| **Durasi** | Waktu pipeline end-to-end (detik) |
-| **Diagram** | Jumlah diagram Mermaid yang dihasilkan |
+| **Sources** | Number of web pages successfully scraped and cited |
+| **Words** | Final report length |
+| **Duration** | End-to-end pipeline time, in seconds |
+| **Diagrams** | Number of Mermaid diagrams produced |
 
-| Tab | Isi |
+| Tab | Content |
 |---|---|
-| **📄 Laporan** | Markdown lengkap (Pendahuluan → Pembahasan → Kesimpulan + daftar Sumber). Tombol **📥 Unduh PDF** di bawah. |
-| **📊 Visualisasi** | 1-3 diagram Mermaid (mindmap / flowchart / timeline / pie) + tombol "↗ Edit di mermaid.live" buat tweak manual. |
-| **🔗 Sumber** | Daftar `[n]` → URL semua sumber yang disitasi, klik untuk membuka. |
-| **🧪 Temuan** | Sub-query yang dijalankan + raw ringkasan per sub-query (debug-friendly). |
+| **📄 Report** | Full Markdown (Introduction → Discussion → Conclusion + Sources list). The **📥 Download PDF** button sits underneath. |
+| **📊 Visualization** | 1-3 Mermaid diagrams (mindmap / flowchart / timeline / pie) plus a "↗ Edit in mermaid.live" link for manual tweaks. |
+| **🔗 Sources** | List of `[n]` → URL for every cited source, click to open. |
+| **🧪 Findings** | Sub-queries that ran + the raw summary per sub-query (debug-friendly). |
 
-### D. Iterasi & refinement
+### D. Iteration & refinement
 
-- **Hasil terlalu dangkal** → naikkan **Iterasi Judge** ke 2-3 dan **Hasil per sub-query** ke 6-8.
-- **Kena rate-limit (429)** → turunkan **Konkurensi LLM** ke 1, atau switch provider.
-- **Bahasa campur** → set **Bahasa output** ke `Bahasa Indonesia` / `English` explicit.
-- **Diagram terlihat kosong** → seharusnya tidak terjadi lagi setelah fix sanitizer + mermaid.ink. Kalau tetap kosong, klik **"↗ Edit di mermaid.live"** untuk lihat source asli dan error parser.
+- **Output feels too shallow** → bump **Judge iterations** to 2-3 and **Results per sub-query** to 6-8.
+- **Hitting rate limits (429)** → drop **LLM concurrency** to 1, or switch providers.
+- **Output language is mixed** → set **Output language** to `Bahasa Indonesia` / `English` explicitly.
+- **Diagram looks empty** → should not happen anymore after the sanitizer + mermaid.ink fix. If it still does, click **"↗ Edit in mermaid.live"** to inspect the raw source and parser error.
 
 ---
 
-## 🔑 Daftar API key gratis (ringkasan)
+## 🔑 Free API key directory (short version)
 
-| Provider | URL | Catatan singkat |
+| Provider | URL | Quick note |
 |---|---|---|
-| **Groq** | <https://console.groq.com/keys> | Llama 3.3 70B · GPT-OSS · super cepat |
-| **Google Gemini** | <https://aistudio.google.com/apikey> | Konteks 1jt token |
-| **OpenRouter** | <https://openrouter.ai/keys> | Banyak model `:free` |
+| **Groq** | <https://console.groq.com/keys> | Llama 3.3 70B · GPT-OSS · super fast |
+| **Google Gemini** | <https://aistudio.google.com/apikey> | 1M token context |
+| **OpenRouter** | <https://openrouter.ai/keys> | Many `:free` model IDs |
 
-Tidak ada yang minta kartu kredit.
-
----
-
-## 🌐 Deploy ke HuggingFace Spaces (gratis, ~3 menit)
-
-1. Push repo ini ke akun GitHub Anda.
-2. Buka <https://huggingface.co/new-space> → pilih **Docker** sebagai SDK → connect GitHub repo.
-3. Di tab **Settings → Variables and secrets**, tambah secret:
-   - `GROQ_API_KEY` = (key dari console.groq.com)
-   - opsional: `LLM_PROVIDER=groq` (default)
-4. Space akan otomatis build (Dockerfile sudah expose port 7860).
-5. Selesai — Space online di `https://huggingface.co/spaces/<user>/<space-name>`.
-
-> Resource free Space (CPU Basic) cukup karena semua inference dilakukan oleh API LLM gratis (Groq/Gemini), bukan di server Space.
+None of them require a credit card.
 
 ---
 
-## 🐳 Deploy via Docker (mesin sendiri / Render / Fly.io / Railway)
+## 🌐 Deploy to HuggingFace Spaces (free, ~3 minutes)
+
+1. Push this repo to your GitHub account.
+2. Open <https://huggingface.co/new-space> → pick **Docker** as the SDK → connect to your GitHub repo.
+3. Under **Settings → Variables and secrets**, add:
+   - `GROQ_API_KEY` = (key from console.groq.com)
+   - Optional: `LLM_PROVIDER=groq` (default)
+4. The Space will build automatically (the Dockerfile already exposes port 7860).
+5. Done — your Space is live at `https://huggingface.co/spaces/<user>/<space-name>`.
+
+> Free Space resources (CPU Basic) are enough here because all inference happens on the LLM provider's side (Groq/Gemini), not on the Space itself.
+
+---
+
+## 🐳 Deploy via Docker (self-host / Render / Fly.io / Railway)
 
 ```bash
 docker build -t magent-research .
@@ -173,22 +173,22 @@ docker run -p 7860:7860 \
     magent-research
 ```
 
-Buka <http://localhost:7860>.
+Open <http://localhost:7860>.
 
 ---
 
-## 🧠 Arsitektur
+## 🧠 Architecture
 
 ```
                        question (user)
                               │
                               ▼
                     ┌──────────────────┐
-                    │     Planner      │  → 3-5 sub-query
+                    │     Planner      │  → 3-5 sub-queries
                     └────────┬─────────┘
                              │
                 ┌────────────┴────────────┐
-                ▼                         ▼   (paralel per sub-query)
+                ▼                         ▼   (parallel per sub-query)
          ┌────────────┐            ┌────────────┐
          │  Analyst   │ ─uses─►    │   Tools    │
          │            │            │ search +   │
@@ -197,83 +197,83 @@ Buka <http://localhost:7860>.
                │ findings + cited sources
                ▼
          ┌────────────┐
-         │  Digester  │  → ringkasan per sub-query
+         │  Digester  │  → consolidated summary
          └─────┬──────┘
                ▼
          ┌────────────┐
-         │   Judge    │  → cukup? followup queries?
+         │   Judge    │  → enough? followup queries?
          └─────┬──────┘
-               │ (loop max N iterasi)
+               │ (loop, max N iterations)
                ▼
          ┌─────────────────────────────────┐
-         │  Writer  ‖  Visualizer          │ (paralel)
+         │  Writer  ‖  Visualizer          │ (parallel)
          │  Markdown   Mermaid diagrams    │
          └─────────────────────────────────┘
                │
                ▼
-         UI Streamlit  →  PDF  /  SVG diagrams
+         Streamlit UI  →  PDF  /  SVG diagrams
 ```
 
-### Peran tiap agen
+### Role of each agent
 
-| Agen | Tugas | Output |
+| Agent | Job | Output |
 |---|---|---|
-| **Planner** | Pecah pertanyaan jadi 3-5 sub-query independen | List query |
-| **Analyst** | Per sub-query: ringkas hasil scrape jadi temuan dengan sitasi | Markdown + indeks sumber |
-| **Digester** | Konsolidasi temuan jadi ringkasan ringkas | Single Markdown digest |
-| **Judge** | Putuskan apakah temuan cukup. Kalau kurang → kembalikan followup queries | `{sufficient, followup_queries}` |
-| **Writer** | Tulis laporan per-section: Pendahuluan / Pembahasan / Kesimpulan | Markdown final |
-| **Visualizer** | Hasilkan 1-3 diagram Mermaid yang relevan | JSON `{title, type, mermaid}` |
+| **Planner** | Break the question into 3-5 independent sub-queries | List of queries |
+| **Analyst** | Per sub-query: condense scraped pages into findings with citations | Markdown + source index |
+| **Digester** | Consolidate findings into a tight summary | Single Markdown digest |
+| **Judge** | Decide if findings are sufficient. If not, return follow-up queries | `{sufficient, followup_queries}` |
+| **Writer** | Write the report section by section: Introduction / Discussion / Conclusion | Final Markdown |
+| **Visualizer** | Produce 1-3 relevant Mermaid diagrams | JSON `{title, type, mermaid}` |
 
-### Struktur kode
+### Code layout
 
-| File | Isi |
+| File | What's inside |
 |---|---|
-| `src/llm.py` | Adapter OpenAI-compatible untuk Groq / Gemini / OpenRouter |
+| `src/llm.py` | OpenAI-compatible adapter for Groq / Gemini / OpenRouter |
 | `src/tools.py` | `search_web`, `scrape_url`, `search_and_scrape` (DDG + Trafilatura + Jina) |
-| `src/agents.py` | Pipeline 5 agen + JSON-loose parsing + numbering sitasi + fallback diagram |
-| `src/pdf_export.py` | Markdown sederhana → PDF (ReportLab) |
-| `app.py` | UI Streamlit + sidebar provider switcher + sanitizer Mermaid + render via mermaid.ink |
+| `src/agents.py` | 5-agent pipeline + lenient JSON parsing + citation numbering + fallback diagram |
+| `src/pdf_export.py` | Simple Markdown → PDF (ReportLab) |
+| `app.py` | Streamlit UI + sidebar provider switcher + Mermaid sanitizer + mermaid.ink rendering |
 
 ---
 
 ## ⚙️ Customization
 
-- **Ganti model default**: ubah env `GROQ_MODEL` / `GEMINI_MODEL` / `OPENROUTER_MODEL` di `.env`.
-- **Tambah agen / ubah prompt**: edit `src/agents.py` (semua prompt ada di konstanta `*_SYS`).
-- **Tambah search engine**: implementasikan adapter baru di `src/tools.py` (Tavily / Brave / SearXNG).
-- **Self-host LLM**: jalankan Ollama (`ollama serve`), arahkan `base_url` di `src/llm.py` ke `http://localhost:11434/v1`.
-- **Tema warna diagram**: edit konstanta `_MERMAID_INIT_DIRECTIVE` di `app.py`.
-- **Render diagram offline (tanpa mermaid.ink)**: bisa pasang `mermaid-cli` lokal lalu ganti `render_mermaid` ke subprocess. Trade-off: butuh Node + Puppeteer.
+- **Change default model**: set `GROQ_MODEL` / `GEMINI_MODEL` / `OPENROUTER_MODEL` in `.env`.
+- **Add agents / tweak prompts**: edit `src/agents.py` (every prompt is stored in a `*_SYS` constant).
+- **Add a different search engine**: implement a new adapter in `src/tools.py` (Tavily / Brave / SearXNG).
+- **Self-host the LLM**: run Ollama (`ollama serve`), point `base_url` in `src/llm.py` at `http://localhost:11434/v1`.
+- **Diagram colors**: edit the `_MERMAID_INIT_DIRECTIVE` constant in `app.py`.
+- **Render diagrams offline (no mermaid.ink)**: install `mermaid-cli` locally and switch `render_mermaid` to a subprocess call. Trade-off: needs Node + Puppeteer.
 
 ---
 
-## 🚧 Keterbatasan & Mitigasi
+## 🚧 Known limits & mitigations
 
-| Risiko | Cara mengatasi |
+| Risk | Mitigation |
 |---|---|
-| Rate-limit DuckDuckGo (IP throttle) | Sudah ada Jina Reader fallback untuk scrape; swap ke Tavily kalau search-nya yang kena |
-| Rate-limit LLM provider | Switch provider via sidebar (Groq ↔ Gemini ↔ OpenRouter); atau turunkan konkurensi |
-| Halaman JS-heavy (SPA) | Jina Reader fallback handle mayoritas; kalau perlu tambah Playwright |
-| Halusinasi LLM | Judge agent + sitasi paksa `[n]` mengurangi (tidak menghilangkan) risiko |
-| mermaid.ink down | Klik tombol "↗ Edit di mermaid.live" untuk render manual di browser |
-| Output reasoning-model kosong | Pipeline sudah baca `reasoning_content` / `reasoning` / `thinking` field; tapi sebaiknya pakai model dengan `✓` |
+| DuckDuckGo IP throttle | Jina Reader fallback already handles scraping; for search itself, swap to Tavily |
+| LLM provider rate limit | Switch provider from the sidebar (Groq ↔ Gemini ↔ OpenRouter) or lower concurrency |
+| JS-heavy pages (SPA) | Jina Reader fallback covers most cases; for the worst offenders, plug in Playwright |
+| LLM hallucination | The Judge agent + forced `[n]` citations reduce (not eliminate) the risk |
+| mermaid.ink downtime | Click "↗ Edit in mermaid.live" to render the same source manually in the browser |
+| Reasoning models returning empty | The pipeline already reads `reasoning_content` / `reasoning` / `thinking` fields, but prefer models flagged `✓` |
 
 ---
 
 ## 🐛 Troubleshooting
 
-| Gejala | Solusi |
+| Symptom | Fix |
 |---|---|
-| **`429 Too Many Requests`** | Turunkan **Konkurensi LLM** ke 1, atau switch provider |
-| **Diagram tab kosong** | Restart streamlit (cache stale) — bug ini sudah di-fix di versi terbaru via sanitizer + mermaid.ink |
-| **`ModuleNotFoundError`** | Pastikan `.venv` aktif sebelum `streamlit run` |
-| **Sumber 0 / Kata 0** | Cek API key valid di sidebar; cek juga `streamlit run` log untuk error scrape |
-| **PDF gagal generate** | Biasanya karena karakter exotic di laporan. Coba ulang dengan model lain. |
-| **Port 8501 occupied** | `lsof -i :8501` lalu `kill <PID>`, atau `streamlit run app.py --server.port=8502` |
+| **`429 Too Many Requests`** | Lower **LLM concurrency** to 1, or switch providers |
+| **Diagram tab is empty** | Restart Streamlit (cache stale) — this bug is already fixed in the latest version via the sanitizer + mermaid.ink |
+| **`ModuleNotFoundError`** | Make sure `.venv` is activated before `streamlit run` |
+| **Sources 0 / Words 0** | Check the API key in the sidebar is valid; also check the `streamlit run` console for scrape errors |
+| **PDF fails to generate** | Usually exotic characters in the report. Re-run with a different model. |
+| **Port 8501 in use** | `lsof -i :8501` then `kill <PID>`, or `streamlit run app.py --server.port=8502` |
 
 ---
 
-## 📄 Lisensi
+## 📄 License
 
-MIT. Lihat juga `ANALISIS.md` untuk catatan rinci substitusi komponen dari tutorial asli.
+MIT. See also `ANALISIS.md` for detailed notes on which components from the original tutorial were swapped out.
