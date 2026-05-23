@@ -13,17 +13,17 @@ license: mit
 
 An automated web research assistant powered by a team of AI agents. **No paid API required** — every LLM provider used here has a free tier that's already enough for daily use.
 
-This project is a replication and extension of [How to Build a Multi-Agent Research Assistant in Python](https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/), with added **Digester**, **Visualizer (Mermaid diagrams)**, a language switcher, and PDF export.
+## 🧱 Stack at a glance
 
-| Layer | Original tutorial (paid) | This repo (free) |
-|---|---|---|
-| LLM | OpenAI GPT-5.4-mini | Groq Llama 3.3 70B · Gemini 2.5 Flash · OpenRouter `:free` |
-| Agent orchestration | OpenAI Agents SDK | Custom async loop (semaphore + retry) on the `openai` SDK |
-| Search & scrape | Olostep Web API | DuckDuckGo + Trafilatura + Jina Reader |
-| Visualization | – | Mermaid (flowchart / mindmap / timeline / pie) via mermaid.ink |
-| Web UI | Reflex | Streamlit (dark theme) |
-| PDF export | (library) | ReportLab |
-| Hosting | – | HuggingFace Spaces / Docker / Render / Fly.io (all free) |
+| Layer | Component |
+|---|---|
+| LLM | Groq Llama 3.3 70B · Gemini 2.5 Flash · OpenRouter `:free` |
+| Agent orchestration | Custom async loop (semaphore + retry) on the `openai` SDK |
+| Search & scrape | DuckDuckGo + Trafilatura + Jina Reader |
+| Visualization | Mermaid (flowchart / mindmap / timeline / pie) via mermaid.ink |
+| Web UI | Streamlit (dark theme) |
+| PDF export | ReportLab |
+| Hosting | HuggingFace Spaces / Docker / Render / Fly.io |
 
 ---
 
@@ -276,4 +276,4 @@ Open <http://localhost:7860>.
 
 ## 📄 License
 
-MIT. See also `ANALISIS.md` for detailed notes on which components from the original tutorial were swapped out.
+MIT.
